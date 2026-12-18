@@ -333,8 +333,6 @@ python src/extract_charts.py
 3. Reichheld, F. F., & Schefter, P. (2000). *E-Loyalty: Your Secret Weapon on the Web*. Harvard Business Review.
 4. Gallo, A. (2014). *The Value of Keeping the Right Customers*. Harvard Business Review.
 5. GSMA Intelligence. *The Mobile Economy Industry Reports*.
-6. GCI World 2026 September Data Science & Machine Learning Program. [Omnicampus course portal](https://edu.omnicamp.us/en/courses/170/).
-
 ---
 
 ## 👤 Author
