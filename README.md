@@ -341,6 +341,3 @@ python src/extract_charts.py
 
 - GitHub: [@binz1486](https://github.com/binz1486)
 - ORCID: [0009-0009-6395-063X](https://orcid.org/0009-0009-6395-063X)
-- Program: BS Computer Science, University of Narowal · GCI World 2026 September Participant
-
-If this work is referenced in an academic or professional report, cite it using [CITATION.cff](CITATION.cff).
