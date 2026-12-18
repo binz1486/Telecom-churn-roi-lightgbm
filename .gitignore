@@ -1,0 +1,31 @@
+# Subscriber data must remain local.
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+*.csv
+*.xlsx
+*.xls
+*.parquet
+
+# Models and logs
+models/*.pkl
+models/*.joblib
+models/*.txt
+*.log
+
+# Python and Jupyter
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.vscode/*.log
+
+# Generated archives
+*.zip

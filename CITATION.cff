@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this repository or reference the analysis, please cite it as below."
+title: "Telecom Customer Churn Prediction & Retention ROI Proof of Concept"
+type: software
+authors:
+  - family-names: Binyameen
+    orcid: "https://orcid.org/0009-0009-6395-063X"
+date-released: 2026-12-18
+license: MIT
+repository-code: "https://github.com/binz1486/telecom-churn-roi-lightgbm"
+keywords:
+  - customer churn
+  - lightgbm
+  - telecom analytics
+  - retention strategy
+  - return on investment

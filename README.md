@@ -23,9 +23,9 @@ Baseline Churn Rate	49.56%	49,562 churned accounts out of 100,000 total subscrib
 Tier 4 Monthly Revenue at Risk	$1.39M / mo	Top 25% spenders (`≥$70.75/mo`) lose $16.68M/yr (4.4× Tier 1 loss)
 LightGBM Hold-Out ROC-AUC	0.6982	Outperforms Logistic Regression baseline (0.6308) by +0.0674
 Top-20% Risk-Ranking Precision	73.9%	1.49× lift over the 49.56% random baseline
-Proposed Strategy B Net Annual Lift	$1.17M / yr	$1,169,232 net gain on a $300K campaign budget
-Proposed Strategy B Simulated ROI	389.7%	1.73× higher capital efficiency than All-Base Top 20% (224.8% ROI)
-> **Bottom Line:** Targeting the **top 20% churn-risk subscribers within the top 50% monthly spenders** (10,000 accounts) with a **$30 retention offer** unlocks a simulated **$1.17M net annual revenue lift (389.7% ROI)** at **half the budget** ($300K vs. $600K) of untargeted top-risk outreach.
+Proposed Strategy B Net Annual Lift	$1.175M / yr	$1,175,544.74 net gain on a $299,100 campaign budget
+Proposed Strategy B Simulated ROI	393.0%	1.73× higher capital efficiency than All-Base Top 20% (227.4% ROI)
+> **Bottom Line:** Targeting the **top 20% churn-risk subscribers within the top 50% monthly spenders** (9,970 accounts) with a **$30 retention offer** unlocks a reproduced **$1.176M net annual revenue lift (393.0% ROI)** at **approximately half the budget** ($299,100 vs. $600,000) of untargeted top-risk outreach.
 ---
 📑 Table of Contents
 Business Problem & Objectives
@@ -139,13 +139,13 @@ Total Predicted	9,991	10,009	20,000
 Why Top-20% Risk Ranking Beats a Fixed Cutoff
 Retention teams operate under fixed budgets rather than contacting half of the subscriber base. Ranking subscribers by predicted churn probability and targeting only the Top 20% highest-risk tier raises precision from 63.42% → 73.9%—a 1.49× lift over the 49.56% random baseline.
 <p align="center">
-  <img src="reports/figures/model_comparison.png" alt="Logistic Regression vs LightGBM Performance" width="48%"/>
-  <img src="reports/figures/confusion_matrix_lift.png" alt="Confusion Matrix and Top-20% Lift" width="48%"/>
+  <img src="reports/figures/model_1_roc_comparison.png" alt="Logistic Regression vs LightGBM ROC Curves" width="48%"/>
+  <img src="reports/figures/model_2_confusion_matrix.png" alt="LightGBM Confusion Matrix" width="48%"/>
   <br>
   <em>Figure 4: Model benchmark comparison (left) and LightGBM confusion matrix / Top-20% precision lift (right). Export from Slides 9–10 into <code>reports/figures/</code>.</em>
 </p>
 <p align="center">
-  <img src="reports/figures/feature_importance.png" alt="LightGBM Feature Importance" width="80%"/>
+  <img src="reports/figures/model_3_feature_importance.png" alt="LightGBM Feature Importance" width="80%"/>
   <br>
   <em>Figure 5: Top LightGBM churn drivers. Export from Slide 11 into <code>reports/figures/</code>.</em>
 </p>
@@ -157,20 +157,20 @@ Incremental Save Rate: 20% of contacted true churners
 Post-Save Retention Window: 12 months of gross ARPU
 Metric	Strategy A: All-Base Top 20%	Strategy B (Proposed): High-Value Top 20%
 Eligible Pool	All subscribers (100,000)	Top 50% spenders — Tiers 3 & 4 (~50,000)
-Targeted Subscribers	20,000	10,000
-Precision / True Churners Caught	73.9% (14,775)	71.6% (7,160)
-Avg. Churner Monthly ARPU	$54.95 / mo	$85.50 / mo
-Saved Customers (20% Lift)	2,955	1,432
-Gross 12-Month Revenue Saved	$1,948,527 ($1.95M)	$1,469,232 ($1.47M)
-Campaign Cost ($30/user)	$600,000	$300,000
-Net Annual Revenue Lift	$1,348,527 ($1.35M)	$1,169,232 ($1.17M)
-Simulated Annualized ROI	224.8%	389.7%
+Targeted Subscribers	20,000	9,970
+Precision / True Churners Caught	73.9% (14,785)	72.0% (7,175)
+Avg. Churner Monthly ARPU	$55.36 / mo	$85.64 / mo
+Saved Customers (20% Lift)	2,957	1,435
+Gross 12-Month Revenue Saved	$1,964,456 ($1.96M)	$1,474,645 ($1.47M)
+Campaign Cost ($30/user)	$600,000	$299,100
+Net Annual Revenue Lift	$1,364,456 ($1.36M)	$1,175,545 ($1.176M)
+Simulated Annualized ROI	227.4%	393.0%
 Strategic Recommendation: Deploy Strategy B
-1.73× Capital Efficiency: Strategy B generates $3.90 net revenue per $1 spent vs. $2.25 for Strategy A.
-50% Lower Upfront Risk: Requires $300K instead of $600K, freeing capital for product/network improvements.
-Note on Tier 4 vs. Tiers 3 & 4: EDA highlights Tier 4 (Top 25%, `≥$70.75/mo`) as the steepest loss concentration, while Strategy B expands eligibility to Tiers 3 & 4 (Top 50%) so a Top-20% risk slice still yields a meaningful 10,000-account campaign.
+1.73× Capital Efficiency: Strategy B generates $3.93 net revenue per $1 spent vs. $2.27 for Strategy A.
+Approximately 50% Lower Upfront Risk: Requires $299,100 instead of $600,000, freeing capital for product/network improvements.
+Note on Tier 4 vs. Tiers 3 & 4: EDA highlights Tier 4 (Top 25%, `≥$70.75/mo`) as the steepest loss concentration, while Strategy B expands eligibility to Tiers 3 & 4 (Top 50%) so a Top-20% risk slice still yields a meaningful ~10,000-account campaign.
 <p align="center">
-  <img src="reports/figures/roi_comparison.png" alt="Strategy A vs Strategy B ROI Comparison" width="85%"/>
+  <img src="reports/figures/proposal_roi_comparison.png" alt="Strategy A vs Strategy B ROI Comparison" width="85%"/>
   <br>
   <em>Figure 6: Annualized net revenue lift vs. campaign ROI comparing Strategy A and Strategy B. Export from Slide 12 into <code>reports/figures/</code>.</em>
 </p>
@@ -179,7 +179,7 @@ Note on Tier 4 vs. Tiers 3 & 4: EDA highlights Tier 4 (Top 25%, `≥$70.75/mo`) 
 Phase	Timeline	Scope & Action	Gate Metric / KPI
 1. Controlled A/B Pilot	Months 1–2	Score high-value accounts; split top risk tier into 2,000 treatment vs. 500 holdout control. Offer $30 upgrade vouchers or loyalty credits via SMS/app.	Verify ≥15–20% incremental save rate before full scale
 2. CRM & Billing Integration	Months 3–4	Automate monthly batch scoring from billing & network telemetry; route risk alerts directly to CRM retention queues.	99% pipeline reliability & offer fulfillment SLA
-3. Full Scale & Optimization	Months 5–6	Expand to all 10,000 high-value at-risk accounts ($300K annual run-rate); retrain LightGBM quarterly and tailor offers by driver segment.	Cumulative net revenue saved vs. $1.17M target
+3. Full Scale & Optimization	Months 5–6	Expand to approximately 10,000 high-value at-risk accounts (~$299K annual run-rate); retrain LightGBM quarterly and tailor offers by driver segment.	Cumulative net revenue saved vs. $1.176M target
 ---
 ⚠️ Assumptions, Limitations & Governance
 Revenue-Based (Not Margin-Adjusted) ROI: Annual lift is modeled using gross monthly ARPU × 12. Production investment cases should multiply ARPU by Company A's contribution margin (post-COGS/taxes/service cost) and monitor retention decay beyond month 12.
@@ -195,6 +195,7 @@ telecom-churn-roi-lightgbm/
 ├── CITATION.cff                       # Structured academic citation metadata
 ├── requirements.txt                   # Minimum Python dependencies
 ├── .gitignore                         # Blocks CSVs, checkpoints, models, and OS files
+├── .vscode/settings.json              # Opens notebooks from the workspace root
 ├── data/
 │   ├── raw/                           # Place Client.csv & Record.csv locally (gitignored)
 │   │   └── .gitkeep
@@ -203,18 +204,20 @@ telecom-churn-roi-lightgbm/
 ├── notebooks/
 │   └── telecom_churn_poc_gci.ipynb    # Reproducible end-to-end PoC notebook
 ├── presentation/
-│   └── Binyameen_GCI_Final_Proposal.pdf  # Final executive slide deck (exported PDF)
+│   └── Binyameen_GCI_Final_Proposal.pptx  # Final executive slide deck
 ├── reports/
-│   └── figures/                       # High-resolution charts (300 DPI)
+│   └── figures/                       # Charts extracted from the proposal deck
 │       ├── eda_1_revenue_at_risk.png
 │       ├── eda_2_usage_drop_churn.png
 │       ├── eda_3_equipment_age_churn.png
-│       ├── model_comparison.png
-│       ├── confusion_matrix_lift.png
-│       ├── feature_importance.png
-│       └── roi_comparison.png
+│       ├── model_1_roc_comparison.png
+│       ├── model_2_confusion_matrix.png
+│       ├── model_3_feature_importance.png
+│       └── proposal_roi_comparison.png
+├── src/
+│   └── extract_charts.py              # Refreshes figures from the PowerPoint deck
 └── docs/
-    └── data_dictionary_notes.md       # Missing-value audit & change_rev/change_mou note
+    └── data_dictionary_notes.md       # Missing-value audit and unit-scaling notes
 ```
 ---
 🚀 Quick Start
@@ -227,18 +230,23 @@ cd telecom-churn-roi-lightgbm
 ```bash
 python -m venv .venv
 
-# Windows
-.venv\Scripts\activate
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
 
 # macOS / Linux
 source .venv/bin/activate
 
 pip install -r requirements.txt
+code .
 ```
-3. Add the dataset & launch the notebook
-Place `Client.csv` and `Record.csv` inside `data/raw/` (obtained from the GCI World 2026 course portal), ensure the notebook points to `Path("../data/raw")`, then run:
+3. Place `Client.csv` and `Record.csv` from the GCI World 2026 course portal in
+   `data/raw/`. Open `notebooks/telecom_churn_poc_gci.ipynb` in VS Code, select
+   the `.venv` Python kernel, and choose **Run All**. The seven charts will be
+   generated in `reports/figures/`.
+
+To re-extract the original slide images after editing the PowerPoint, run:
 ```bash
-jupyter notebook notebooks/telecom_churn_poc_gci.ipynb
+python src/extract_charts.py
 ```
 ---
 📚 References
